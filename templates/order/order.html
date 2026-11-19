@@ -185,7 +185,7 @@
     <div class="clipboard-modal">
         <div class="clipboard-icon">📋</div>
         <h3>Copying Information to Clipboard</h3>
-        <p class="clipboard-message">Your order number and email have been copied to your clipboard.</p>
+        <p class="clipboard-message">Your total has been copied to your clipboard.</p>
         <p class="clipboard-warning">On the Stripe page, <strong>enter exactly $<span id="clipboard-total"></span></strong>
             as the amount so we can match your payment to your order.</p>
         <button class="clipboard-btn" id="clipboard-ok" type="button">I Understand — Continue to Stripe</button>
@@ -1336,15 +1336,13 @@
         window.open(url.toString(), '_blank');
     }
 
-    function copyOrderInfo(orderNumber, email) {
-        const text = 'Order ' + orderNumber + ' - ' + email;
+    function copyTotal(total) {
         if (navigator.clipboard) {
-            navigator.clipboard.writeText(text);
+            navigator.clipboard.writeText(total);
         }
-        return text;
     }
 
-    function submitOrder(form, orderNumber, noteText, shippingCost) {
+    function submitOrder(form, orderNumber, shippingCost) {
         const formData = new FormData(form);
         const name = formData.get('name');
         const cart = loadCart();
@@ -1386,7 +1384,7 @@
                     throw new Error(result.message || 'Order submission failed');
                 }
                 lastSubmitTime = Date.now();
-                showStatus(`Thank you ${name}! Order #${orderNumber} submitted. Your order info "${noteText}" was copied — complete your payment of the exact total on the Stripe page.`, 'success');
+                showStatus(`Thank you ${name}! Order #${orderNumber} submitted. Your total was copied — paste it as the amount on the Stripe page to complete your payment.`, 'success');
                 form.reset();
                 saveCart([]);
                 renderCart();
@@ -1447,8 +1445,8 @@
         const subtotal = cart.reduce(function (sum, i) { return sum + i.price * i.quantity; }, 0);
         const total = (subtotal + shippingCost).toFixed(2);
 
-        const noteText = copyOrderInfo(orderNumber, email);
-        pendingOrder = { form, orderNumber, total, noteText, shippingCost, email };
+        copyTotal(total);
+        pendingOrder = { form, orderNumber, total, shippingCost, email };
         document.getElementById('clipboard-total').textContent = total;
 
         document.getElementById('checkout-modal').classList.remove('show');
@@ -1461,7 +1459,7 @@
         if (!pendingOrder) return;
         document.getElementById('clipboard-modal').classList.remove('show');
         openStripe(pendingOrder.orderNumber, pendingOrder.email);
-        submitOrder(pendingOrder.form, pendingOrder.orderNumber, pendingOrder.noteText, pendingOrder.shippingCost);
+        submitOrder(pendingOrder.form, pendingOrder.orderNumber, pendingOrder.shippingCost);
         pendingOrder = null;
     });
 
