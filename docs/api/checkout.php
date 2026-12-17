@@ -8,7 +8,7 @@ $in = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($in)) fail(400, 'Bad request');
 
 try {
-    $params = build_session_params($in, load_store(), config()['site_url'] ?? SITE_URL, new_order_code());
+    $params = build_session_params($in, load_store(), config()['site_url'] ?? SITE_URL, new_order_code(), printify_products());
 } catch (InvalidArgumentException $e) {
     fail(400, $e->getMessage());
 } catch (RuntimeException $e) {

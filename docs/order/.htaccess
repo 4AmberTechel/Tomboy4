@@ -1,0 +1,5 @@
+# Clothing pages (/order/PF-<product>-<variant>/) have no folder of their own; the store page shows them.
+RewriteEngine On
+RewriteBase /order/
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^PF-[0-9A-Za-z]+-[0-9]+/?$ index.html [L]

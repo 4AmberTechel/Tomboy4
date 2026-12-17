@@ -347,7 +347,10 @@
 
     <div class="order-container">
         <div class="product-list-section">
-            <h2>All Products</h2>
+            <div class="product-tabs" role="tablist" aria-label="Product type">
+                <button type="button" role="tab" class="product-tab" data-tab="beauty" aria-selected="true">Makeup / Beauty</button>
+                <button type="button" role="tab" class="product-tab" data-tab="clothing" aria-selected="false">Clothing</button>
+            </div>
             <p class="product-list-subtitle">Tap a product to see details</p>
             <div class="product-list" id="product-list"></div>
         </div>
@@ -363,6 +366,7 @@
                         <div class="variant-options" id="variant-options" role="listbox" aria-labelledby="variant-label"></div>
                     </details>
                 </div>
+                <div class="option-selects" id="option-selects" style="display:none"></div>
                 <div class="product-description" id="product-description" style="display:none"></div>
                 <div class="product-image" id="product-image" style="display:none"></div>
                 <form class="message-form" id="order-form" onsubmit="handleAddToCart(event)" style="display:none">
@@ -530,6 +534,82 @@
         color: #6b73ff;
         font-size: 1.5rem;
         margin-bottom: 0.5rem;
+    }
+
+    .product-tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .product-tab {
+        flex: 1;
+        padding: 0.55rem 0.5rem;
+        border: 2px solid #6b73ff;
+        border-radius: 999px;
+        background: transparent;
+        color: #6b73ff;
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+    }
+
+    .product-tab[aria-selected="true"] {
+        background: #6b73ff;
+        color: #fff;
+    }
+
+    .product-tab:focus-visible {
+        outline: 3px solid #000;
+        outline-offset: 2px;
+    }
+
+    .description-text.clamped {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .read-more {
+        display: block;
+        margin-top: 0.4rem;
+        background: none;
+        border: none;
+        padding: 0;
+        color: #6b73ff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    .option-selects {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 1rem;
+    }
+
+    .option-selects select {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        border: 2px solid #d6d9ff;
+        border-radius: 10px;
+        background: #fff;
+        font: inherit;
+        color: #333;
+    }
+
+    .option-selects select:focus-visible {
+        outline: 3px solid #6b73ff;
+        outline-offset: 1px;
+    }
+
+    .product-list-note {
+        color: #666;
+        font-style: italic;
+        padding: 0.5rem;
     }
 
     .product-list-subtitle {
@@ -1308,9 +1388,60 @@
 
     const PRODUCT_CODES = {};
     const PRODUCT_PRICES = {};
-    PRODUCTS.forEach(function (p) {
-        PRODUCT_CODES[p.code.toUpperCase()] = p;
-        PRODUCT_PRICES[p.name] = p.price;
+    function indexProducts() {
+        PRODUCTS.forEach(function (p) {
+            PRODUCT_CODES[p.code.toUpperCase()] = p;
+            PRODUCT_PRICES[p.name] = p.price;
+        });
+    }
+    indexProducts();
+
+    // Clothing comes live from Amber's Printify store, so it appears and disappears as she publishes or hides it there.
+    let clothingState = 'loading'; // 'loading' | 'ready' | 'error'
+    function loadClothing() {
+        fetch('/api/printify-products.php')
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (d) {
+                (d.products || []).forEach(function (pp) {
+                    pp.variants.forEach(function (v, i) {
+                        PRODUCTS.push({
+                            code: ('PF-' + pp.id + '-' + v.id).toUpperCase(),
+                            name: pp.title + ' - ' + v.title,
+                            group: pp.title,
+                            category: 'Clothing',
+                            price: v.price / 100,
+                            description: pp.description,
+                            image: v.image,
+                            order: i + 1, // keep Printify's color/size order
+                            pfOptions: pp.options || [], // e.g. [{name: 'Color', values: [...]}, {name: 'Size', values: [...]}]
+                            opts: v.options || []        // this variant's value for each option
+                        });
+                    });
+                });
+                indexProducts();
+                clothingState = 'ready';
+            })
+            .catch(function (err) {
+                console.error('Clothing failed to load:', err);
+                clothingState = 'error';
+            })
+            .then(function () {
+                renderProductList();
+                applyProductFromUrl(true);
+            });
+    }
+
+    let currentTab = 'beauty';
+    function tabOf(p) { return p.category === 'Clothing' ? 'clothing' : 'beauty'; }
+    function setTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.product-tab').forEach(function (b) {
+            b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+        });
+        renderProductList();
+    }
+    document.querySelectorAll('.product-tab').forEach(function (b) {
+        b.addEventListener('click', function () { setTab(b.dataset.tab); });
     });
 
     const CART_KEY = 'ambertechel_cart';
@@ -1414,7 +1545,18 @@
         list.innerHTML = '';
         const seenGroups = {};
         let lastCategory = null;
-        sortedProducts().forEach(function (p) {
+        const shown = sortedProducts().filter(function (p) { return tabOf(p) === currentTab; });
+        if (shown.length === 0) {
+            const note = document.createElement('p');
+            note.className = 'product-list-note';
+            note.textContent = currentTab !== 'clothing' ? 'No products right now.'
+                : clothingState === 'loading' ? 'Loading clothing…'
+                : clothingState === 'error' ? 'Clothing could not be loaded. Please refresh the page to try again.'
+                : 'No clothing available right now. Check back soon!';
+            list.appendChild(note);
+            return;
+        }
+        shown.forEach(function (p) {
             const category = p.category || 'More';
             if (category !== lastCategory && (!p.group || !seenGroups[p.group])) {
                 lastCategory = category;
@@ -1469,12 +1611,15 @@
             return rank(a) - rank(b)
                 || (a.category || '').localeCompare(b.category || '')
                 || (a.group || a.name).localeCompare(b.group || b.name, undefined, { sensitivity: 'base' })
+                || (a.order || 0) - (b.order || 0)
                 || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
         });
     }
 
     function productImageSrc(product) {
-        return product.image ? '/order/images/' + product.image.replace(/^images\//, '') : '';
+        if (!product.image) return '';
+        if (/^https:\/\//.test(product.image)) return product.image; // Printify mockup
+        return '/order/images/' + product.image.replace(/^images\//, '');
     }
 
     function variantRow(product) {
@@ -1491,6 +1636,50 @@
         row.querySelector('.variant-name').textContent = titleCase(product.name);
         row.querySelector('.product-price').textContent = product.price === null ? 'Quote' : '$' + product.price.toFixed(2);
         return row;
+    }
+
+    // Clothing: one dropdown per option (Color, Size). Each list only offers values in stock with the other choices.
+    function renderOptionSelects(product) {
+        const box = document.getElementById('option-selects');
+        const members = PRODUCTS.filter(function (m) { return m.group === product.group && m.opts; });
+        box.innerHTML = '';
+        product.pfOptions.forEach(function (opt, oi) {
+            const id = 'opt-select-' + oi;
+            const group = document.createElement('div');
+            group.className = 'form-group';
+            const label = document.createElement('label');
+            label.htmlFor = id;
+            label.textContent = opt.name;
+            const select = document.createElement('select');
+            select.id = id;
+            opt.values.forEach(function (val) {
+                // Earlier options (e.g. Color) list everything; later ones (e.g. Size) only what exists for the choices above.
+                const exists = members.some(function (m) {
+                    return m.opts[oi] === val && m.opts.slice(0, oi).every(function (x, k) { return x === product.opts[k]; });
+                });
+                if (!exists && oi > 0) return;
+                const o = document.createElement('option');
+                o.value = val;
+                o.textContent = val;
+                o.selected = val === product.opts[oi];
+                select.appendChild(o);
+            });
+            select.addEventListener('change', function () {
+                const want = product.opts.slice();
+                want[oi] = select.value;
+                // Exact match, else keep the earlier choices and take the first in-stock option after them.
+                const match = members.find(function (m) { return m.opts.every(function (x, k) { return x === want[k]; }); })
+                    || members.find(function (m) { return m.opts.slice(0, oi + 1).every(function (x, k) { return x === want[k]; }); });
+                if (!match) return;
+                history.replaceState(null, '', window.location.pathname.replace(/[^/]+\/?$/, match.code + '/'));
+                applyProductFromUrl(true);
+                document.getElementById(id).focus(); // the dropdowns were rebuilt; keep keyboard focus in place
+            });
+            group.appendChild(label);
+            group.appendChild(select);
+            box.appendChild(group);
+        });
+        box.style.display = ''; // let the CSS grid apply
     }
 
     function caret() {
@@ -1524,6 +1713,7 @@
         const segments = window.location.pathname.split('/').filter(Boolean);
         const code = (segments[segments.length - 1] || '').toUpperCase();
         const product = PRODUCT_CODES[code];
+        if (product && tabOf(product) !== currentTab) setTab(tabOf(product)); // before highlighting, which needs the right list
         const form = document.getElementById('order-form');
         const priceDisplay = document.getElementById('product-price-display');
         document.querySelectorAll('.product-list-item').forEach(function (el) {
@@ -1532,7 +1722,10 @@
         document.getElementById('order-empty-hint').style.display = product ? 'none' : 'block';
         if (!product) {
             // Plain /order/ page, or an unknown code: show the picker prompt, not an error.
-            document.getElementById('order-title').textContent = code === 'ORDER' ? 'Pick a Product' : 'Product Not Found';
+            // Clothing links are only known once the Printify list has loaded.
+            const waiting = code.indexOf('PF-') === 0 && clothingState === 'loading';
+            document.getElementById('order-title').textContent = code === 'ORDER' ? 'Pick a Product'
+                : waiting ? 'Loading…' : code.indexOf('PF-') === 0 ? 'This item is sold out or no longer available' : 'Product Not Found';
             ['product-variant', 'product-description', 'product-image'].forEach(function (id) {
                 document.getElementById(id).style.display = 'none';
             });
@@ -1556,8 +1749,13 @@
         const variantBox = document.getElementById('product-variant');
         const picker = document.getElementById('variant-picker');
         const optionsBox = document.getElementById('variant-options');
-        if (product.group) {
-            document.getElementById('variant-label').textContent = 'Choose ' + product.group;
+        const selectsBox = document.getElementById('option-selects');
+        selectsBox.style.display = 'none';
+        if (product.pfOptions && product.pfOptions.length && product.opts.length === product.pfOptions.length) {
+            renderOptionSelects(product);
+            variantBox.style.display = 'none';
+        } else if (product.group) {
+            document.getElementById('variant-label').textContent = product.category === 'Clothing' ? 'Choose color / size' : 'Choose ' + product.group;
             document.getElementById('variant-current').replaceChildren(variantRow(product), caret());
             optionsBox.innerHTML = '';
             sortedProducts().filter(function (m) { return m.group === product.group; }).forEach(function (m) {
@@ -1583,7 +1781,24 @@
 
         const descBox = document.getElementById('product-description');
         if (descBox && product.description) {
-            descBox.textContent = product.description;
+            const text = document.createElement('span');
+            text.className = 'description-text';
+            text.textContent = product.description;
+            descBox.replaceChildren(text);
+            if (product.description.length > 300) { // long Printify blurbs would push the photo off screen
+                text.classList.add('clamped');
+                const more = document.createElement('button');
+                more.type = 'button';
+                more.className = 'read-more';
+                more.textContent = 'Read more';
+                more.setAttribute('aria-expanded', 'false');
+                more.addEventListener('click', function () {
+                    const open = !text.classList.toggle('clamped');
+                    more.textContent = open ? 'Show less' : 'Read more';
+                    more.setAttribute('aria-expanded', String(open));
+                });
+                descBox.appendChild(more);
+            }
             descBox.style.display = 'block';
         } else if (descBox) {
             descBox.style.display = 'none';
@@ -1724,7 +1939,9 @@
                     '\nShipping: $' + o.shipping.toFixed(2) +
                     '\nTotal paid: $' + o.total.toFixed(2) +
                     '\nShip to:\n' + o.name + '\n' + o.address +
-                    (o.state_mismatch ? '\nNOTE: shipping was charged for ' + o.state_mismatch + ', but the address is in a different state.' : '')
+                    (o.state_mismatch ? '\nNOTE: shipping was charged for ' + o.state_mismatch + ', but the address is in a different state.' : '') +
+                    (o.printify === 'created' ? '\nCLOTHING: sent to Printify as order ' + o.order + '. Approve it in Printify to print and ship.' : '') +
+                    (o.printify === 'failed' ? '\nCLOTHING: could NOT be sent to Printify. Create order ' + o.order + ' in Printify by hand.' : '')
             })
         }).catch(function (err) { console.error('Order email failed:', err); });
     }
@@ -1800,6 +2017,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         renderProductList();
         applyProductFromUrl(false); // after the list so the active item gets highlighted
+        loadClothing();
     });
     document.addEventListener('DOMContentLoaded', renderCart);
     document.addEventListener('DOMContentLoaded', handlePaidReturn);

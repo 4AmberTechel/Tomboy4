@@ -8,7 +8,7 @@ require __DIR__ . '/lib.php';
 $id = (string) ($_GET['session_id'] ?? '');
 if (!preg_match('/^cs_(live|test)_[A-Za-z0-9]{10,200}$/', $id)) fail(400, 'Bad session id');
 
-$s = stripe_request('GET', "/v1/checkout/sessions/$id", ['expand' => ['line_items']]);
+$s = stripe_request('GET', "/v1/checkout/sessions/$id", ['expand' => ['line_items.data.price.product']]);
 header('Content-Type: application/json');
 if (($s['payment_status'] ?? '') !== 'paid') {
     echo json_encode(['paid' => false]);
@@ -47,6 +47,23 @@ $result = [
         trim(($addr['city'] ?? '') . ', ' . $state . ' ' . ($addr['postal_code'] ?? ''), ' ,'),
     ]))),
     'state_mismatch' => $quoted !== '' && $state !== '' && strtoupper($state) !== $quoted ? $quoted : '',
+    'printify' => '',  // '' = no clothing; 'created' = sent to Printify (on hold for approval); 'failed' = must be created by hand
 ];
+
+// Clothing goes to Printify once per order (the marker above). A failure never hides the paid order; it is flagged instead.
+$pfLines = [];
+foreach ($s['line_items']['data'] ?? [] as $l) {
+    $pf = printify_code((string) ($l['price']['product']['metadata']['code'] ?? ''));
+    if ($pf) $pfLines[] = ['product_id' => $pf[0], 'variant_id' => $pf[1], 'quantity' => (int) ($l['quantity'] ?? 1)];
+}
+if ($first && $pfLines) {
+    try {
+        printify_submit_order($order, $pfLines, $ship, $s['customer_details'] ?? []);
+        $result['printify'] = 'created';
+    } catch (RuntimeException $e) {
+        error_log("store: Printify order for $order failed: " . $e->getMessage());
+        $result['printify'] = 'failed';
+    }
+}
 if ($first) notify_discord($result);
 echo json_encode($result);
