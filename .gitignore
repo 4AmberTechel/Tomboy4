@@ -1,3 +1,5 @@
 /nul
 /QR codes/
 /.idea/
+/stripe-config.php
+/orders-notified/

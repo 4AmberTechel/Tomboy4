@@ -8,6 +8,13 @@ Website for Amber Techel's Arts, Talents, & Entertainment LLC, live at https://4
   - Pages: `index.html`, `bio/`, `acting/`, `music/`, `modeling/`, `arts/`, `dance/`, `behind-the-scenes/`, `reviews/`, `contact/`, `order/` (store, one folder per product), `404.html`.
   - `styles.css` is shared by every page. `sitemap.xml` and `robots.txt` are hand-maintained now.
 - `products/` — product YAML + images, read by `generateQRCodes.ps1` (run by `hooks/post-commit`). The store pages in `docs/order/` are no longer generated from it: edit both when a product changes.
+
+## Store and checkout
+
+- `docs/order/index.html` is the store. Each `docs/order/<CODE>/index.html` is an identical copy (the URL picks the product): after editing the store, copy it over all of them.
+- Prices and shipping live only in that page's `PRODUCTS`, `SHIPPING_ZONES` and `SHIPPING_RATES` lines. `docs/api/lib.php` reads them from the page, so what is shown is what is charged. Keep `const PRODUCTS = [...];` on one line.
+- Checkout: the page posts the cart + state to `docs/api/checkout.php`, which prices it server-side and returns a Stripe Checkout URL. Stripe collects card, email and US address, then returns to `/order/?paid=<session>`. The page asks `docs/api/order-complete.php` to confirm payment with Stripe, clears the cart, and emails the paid order to Amber via Web3Forms once per order (markers in `domains/4ambertechel.com/orders-notified/`).
+- The Stripe secret key is in `domains/4ambertechel.com/stripe-config.php` on the server (`<?php return ['secret_key' => '...'];`), outside `public_html` and never in git. Without it, checkout shows "not set up yet".
 - `.github/workflows/contact-form.yml` — turns contact-form submissions (`repository_dispatch`) into GitHub issues.
 
 ## Editing

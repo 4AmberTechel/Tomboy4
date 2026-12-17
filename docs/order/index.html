@@ -343,7 +343,7 @@
 <main class="main-content">
     <div class="page-section">
     <h1 class="page-title">Order Merch & Products</h1>
-    <p class="page-subtitle">Pick your items, and we'll get back to you with shipping details</p>
+    <p class="page-subtitle">Pick your items, then check out securely with Stripe</p>
 
     <div class="order-container">
         <div class="product-list-section">
@@ -421,33 +421,9 @@
         <form class="message-form" id="checkout-form">
             <div id="checkout-status" class="form-status"></div>
 
-            <input type="hidden" name="access_key" value="602eb5a2-6a00-4c2b-b046-08f6311be5be">
-            <input type="hidden" name="subject" id="hidden-subject">
-            <input type="hidden" name="from_name" id="hidden-from-name">
-
-            <div class="form-group">
-                <label for="name">Your Name</label>
-                <input id="name" name="name" placeholder="Full name" required type="text">
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email <span class="optional">(required for shipping confirmation)</span></label>
-                <input id="email" name="email" placeholder="your.email@example.com" required type="email">
-            </div>
-
-            <div class="form-group">
-                <label for="address">Street Address</label>
-                <input id="address" name="address" placeholder="Street address, apt/unit" required type="text">
-            </div>
-
-            <div class="form-group">
-                <label for="city">Town / City</label>
-                <input id="city" name="city" placeholder="City" required type="text">
-            </div>
-
             <div class="form-row">
                 <div class="form-group">
-                    <label for="state">State</label>
+                    <label for="state">Ship to state</label>
                     <select id="state" name="state" required>
                         <option value="" selected disabled>Select state</option>
                         <option value="AL">Alabama</option>
@@ -502,36 +478,29 @@
                         <option value="WY">Wyoming</option>
                     </select>
                 </div>
-
-                <div class="form-group">
-                    <label for="zip">ZIP Code</label>
-                    <input id="zip" name="zip" placeholder="ZIP" required type="text" pattern="[0-9]{5}"
-                           title="Enter a 5-digit ZIP code">
-                </div>
             </div>
 
             <div class="shipping-estimate" id="shipping-summary" style="display:none">
                 <p>Subtotal: $<span id="subtotal-display">0.00</span></p>
                 <p>Shipping: $<span id="shipping-display">0.00</span></p>
                 <p class="shipping-total"><strong>Total: $<span id="total-display">0.00</span></strong></p>
-                <p class="shipping-note">Shipping is a Priority Mail estimate based on your state.</p>
+                <p class="shipping-note">Shipping is Priority Mail to your state.</p>
             </div>
 
             <button class="submit-btn" type="button" id="checkout-continue-btn">
-                <span class="btn-text" id="checkout-btn-text">Continue to Payment</span>
+                <span class="btn-text" id="checkout-btn-text">Continue to Secure Payment</span>
             </button>
+            <p class="payment-note">You'll enter your card, email and shipping address on Stripe's secure checkout page.</p>
         </form>
     </div>
 </div>
 
-<div class="clipboard-modal-overlay" id="clipboard-modal">
-    <div class="clipboard-modal">
-        <div class="clipboard-icon">📋</div>
-        <h3>Copying Information to Clipboard</h3>
-        <p class="clipboard-message">Your total has been copied to your clipboard.</p>
-        <p class="clipboard-warning">On the Stripe page, <strong>enter exactly $<span id="clipboard-total"></span></strong>
-            as the amount so we can match your payment to your order.</p>
-        <button class="clipboard-btn" id="clipboard-ok" type="button">I Understand — Continue to Stripe</button>
+<div class="notice-modal-overlay" id="notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div class="notice-modal">
+        <div class="notice-icon" id="notice-icon">🎉</div>
+        <h3 id="notice-title"></h3>
+        <p class="notice-message" id="notice-message"></p>
+        <button class="notice-btn" id="notice-ok" type="button">Keep Shopping</button>
     </div>
 </div>
 
@@ -1247,7 +1216,7 @@
     }
 
     /* Clipboard confirmation modal */
-    .clipboard-modal-overlay {
+    .notice-modal-overlay {
         display: none;
         position: fixed;
         top: 0;
@@ -1262,11 +1231,11 @@
         padding: 1rem;
     }
 
-    .clipboard-modal-overlay.show {
+    .notice-modal-overlay.show {
         display: flex;
     }
 
-    .clipboard-modal {
+    .notice-modal {
         background: #fff;
         border-radius: 20px;
         padding: 2.5rem;
@@ -1278,36 +1247,25 @@
         animation: slideIn 0.4s ease;
     }
 
-    .clipboard-icon {
+    .notice-icon {
         font-size: 2.5rem;
         margin-bottom: 0.5rem;
     }
 
-    .clipboard-modal h3 {
+    .notice-modal h3 {
         color: #6b73ff;
         font-size: 1.5rem;
         margin-bottom: 1rem;
     }
 
-    .clipboard-message {
+    .notice-message {
         color: #666;
         font-size: 1rem;
         line-height: 1.6;
         margin-bottom: 1rem;
     }
 
-    .clipboard-warning {
-        color: #ff6b9d;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 1rem;
-    }
-
-    .clipboard-warning strong {
-        color: #ff6b9d;
-    }
-
-    .clipboard-btn {
+    .notice-btn {
         width: 100%;
         padding: 1rem;
         background: linear-gradient(45deg, #00c244, #00a338);
@@ -1322,7 +1280,7 @@
         letter-spacing: 0.5px;
     }
 
-    .clipboard-btn:hover {
+    .notice-btn:hover {
         transform: translateY(-3px);
         box-shadow: 0 15px 30px rgba(0, 194, 68, 0.3);
     }
@@ -1346,14 +1304,6 @@
         const zone = SHIPPING_ZONES[state];
         if (zone === undefined) return 0;
         return Math.ceil(SHIPPING_RATES[zone]);
-    }
-
-    function getAddressText(formData) {
-        const street = formData.get('address') || '';
-        const city = formData.get('city') || '';
-        const state = formData.get('state') || '';
-        const zip = formData.get('zip') || '';
-        return (street + '\n' + city + ', ' + state + ' ' + zip).trim();
     }
 
     const PRODUCT_CODES = {};
@@ -1656,91 +1606,14 @@
         }
     }
 
-    let lastSubmitTime = 0;
     let isSubmitting = false;
+    // Same Web3Forms inbox the store used before; now only paid orders are emailed.
+    const WEB3FORMS_KEY = '602eb5a2-6a00-4c2b-b046-08f6311be5be';
 
-    function generateOrderNumber() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let code = 'AT';
-        for (let i = 0; i < 6; i++) {
-            code += chars[Math.floor(Math.random() * chars.length)];
-        }
-        return code;
-    }
-
-    // Stripe "customer chooses price" Payment Link; the amount can't be prefilled, so the buyer types it.
-    const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/4gM28rg8Setm0682Cc5EY00';
-
-    function openStripe(orderNumber, email) {
-        const url = new URL(STRIPE_PAYMENT_LINK);
-        // client_reference_id shows on the payment in the Stripe Dashboard, so it can be matched to the order.
-        url.searchParams.set('client_reference_id', orderNumber);
-        if (email) url.searchParams.set('prefilled_email', email);
-        window.open(url.toString(), '_blank');
-    }
-
-    function copyTotal(total) {
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(total);
-        }
-    }
-
-    function submitOrder(form, orderNumber, shippingCost) {
-        const formData = new FormData(form);
-        const name = formData.get('name');
-        const cart = loadCart();
-        const itemsText = cart.map(function (i) { return i.name + ' x' + i.quantity; }).join(', ');
-        const subtotal = cart.reduce(function (sum, i) { return sum + i.price * i.quantity; }, 0);
-        const shipping = shippingCost === 0 ? 'Quote' : shippingCost.toFixed(2);
-        const total = subtotal === 0 ? 'Quote' : (subtotal + shippingCost).toFixed(2);
-
-        document.getElementById('hidden-subject').value =
-            'New Order: ' + itemsText + ' (Order #' + orderNumber + ')';
-        document.getElementById('hidden-from-name').value = name || 'Anonymous';
-
-        const btn = document.getElementById('checkout-continue-btn');
-        const btnText = document.getElementById('checkout-btn-text');
-        btn.disabled = true;
-        btnText.textContent = 'Placing Order...';
-        isSubmitting = true;
-
-        fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                access_key: form.elements.access_key.value,
-                subject: 'New Order: ' + itemsText + ' (Order #' + orderNumber + ')',
-                from_name: name,
-                name: name,
-                email: formData.get('email'),
-                message: 'Order #' + orderNumber +
-                    '\nItems:\n' + cart.map(function (i) { return '- ' + i.name + ' x' + i.quantity + ' ($' + (i.price * i.quantity).toFixed(2) + ')'; }).join('\n') +
-                    '\nSubtotal: $' + subtotal.toFixed(2) +
-                    '\nShipping: $' + shipping +
-                    '\nTotal: $' + total +
-                    '\nShipping Address:\n' + getAddressText(formData)
-            })
-        })
-            .then(response => response.json())
-            .then(result => {
-                if (!result.success) {
-                    throw new Error(result.message || 'Order submission failed');
-                }
-                lastSubmitTime = Date.now();
-                showStatus(`Thank you ${name}! Order #${orderNumber} submitted. Your total was copied — paste it as the amount on the Stripe page to complete your payment.`, 'success');
-                form.reset();
-                saveCart([]);
-                renderCart();
-            })
-            .catch(error => {
-                console.error('Failed to place order:', error);
-                showStatus('Failed to place order. Please try again or reach out via the contact page.', 'error');
-            })
-            .finally(() => {
-                btn.disabled = false;
-                btnText.textContent = 'Continue to Payment';
-                isSubmitting = false;
-            });
+    function setCheckoutBusy(busy) {
+        isSubmitting = busy;
+        document.getElementById('checkout-continue-btn').disabled = busy;
+        document.getElementById('checkout-btn-text').textContent = busy ? 'Opening secure checkout...' : 'Continue to Secure Payment';
     }
 
     function handleAddToCart(event) {
@@ -1759,52 +1632,102 @@
         document.getElementById('checkout-modal').classList.add('show');
     }
 
+    // The server prices the cart and creates a Stripe Checkout page for the exact total.
     function handleCheckoutContinue() {
         if (isSubmitting) return;
-
-        const now = Date.now();
-        if (now - lastSubmitTime < 30000) {
-            showCheckoutStatus('Please wait 30 seconds before placing another order.', 'error');
-            return;
-        }
-
-        const honeypot = document.getElementById('website').value;
-        if (honeypot) return;
-
+        if (document.getElementById('website').value) return; // honeypot
         const form = document.getElementById('checkout-form');
         if (!form.reportValidity()) return;
-
-        const formData = new FormData(form);
         const cart = loadCart();
-        const email = formData.get('email') || '';
-
         if (cart.length === 0) {
             showCheckoutStatus('Your cart is empty. Add a product first.', 'error');
             return;
         }
 
-        const orderNumber = generateOrderNumber();
-        const shippingCost = getShippingCost(formData.get('state'));
-        const subtotal = cart.reduce(function (sum, i) { return sum + i.price * i.quantity; }, 0);
-        const total = (subtotal + shippingCost).toFixed(2);
-
-        copyTotal(total);
-        pendingOrder = { form, orderNumber, total, shippingCost, email };
-        document.getElementById('clipboard-total').textContent = total;
-
-        document.getElementById('checkout-modal').classList.remove('show');
-        document.getElementById('clipboard-modal').classList.add('show');
+        setCheckoutBusy(true);
+        fetch('/api/checkout.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                state: form.elements.state.value,
+                items: cart.map(function (i) { return { code: i.code, name: i.name, quantity: i.quantity }; })
+            })
+        })
+            .then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (d) {
+                    if (!r.ok || !d.url) throw new Error(d.error || 'Checkout could not be started.');
+                    window.location.href = d.url;
+                });
+            })
+            .catch(function (err) {
+                console.error('Checkout failed:', err);
+                showCheckoutStatus(err.message + ' If this keeps happening, please reach out via the contact page.', 'error');
+                setCheckoutBusy(false);
+            });
     }
 
-    let pendingOrder = null;
+    // Coming back from Stripe with the Back button can restore this page with the button still disabled.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) setCheckoutBusy(false); });
 
-    document.getElementById('clipboard-ok').addEventListener('click', function () {
-        if (!pendingOrder) return;
-        document.getElementById('clipboard-modal').classList.remove('show');
-        openStripe(pendingOrder.orderNumber, pendingOrder.email);
-        submitOrder(pendingOrder.form, pendingOrder.orderNumber, pendingOrder.shippingCost);
-        pendingOrder = null;
+    function showNotice(icon, title, message) {
+        document.getElementById('notice-icon').textContent = icon;
+        document.getElementById('notice-title').textContent = title;
+        document.getElementById('notice-message').textContent = message;
+        document.getElementById('notice-modal').classList.add('show');
+        document.getElementById('notice-ok').focus();
+    }
+
+    document.getElementById('notice-ok').addEventListener('click', function () {
+        document.getElementById('notice-modal').classList.remove('show');
     });
+
+    // Stripe sends the buyer back to /order/?paid=<session id>. Confirm the payment with the server, then clear the cart.
+    function handlePaidReturn() {
+        const sessionId = new URLSearchParams(window.location.search).get('paid');
+        if (!sessionId) return;
+        history.replaceState(null, '', window.location.pathname);
+        fetch('/api/order-complete.php?session_id=' + encodeURIComponent(sessionId))
+            .then(function (r) { return r.json(); })
+            .then(function (o) {
+                if (!o.paid) {
+                    showNotice('⚠️', 'Payment not completed', 'Your payment did not go through, so nothing was charged. Your cart is still saved.');
+                    return;
+                }
+                saveCart([]);
+                renderCart();
+                showNotice('🎉', 'Thank you for your order!',
+                    'Order #' + o.order + ' is paid ($' + o.total.toFixed(2) + '). We\'ll email ' + (o.email || 'you') + ' when it ships.');
+                if (o.first) sendOrderEmail(o);
+            })
+            .catch(function (err) {
+                console.error('Order confirmation failed:', err);
+                showNotice('ℹ️', 'Welcome back',
+                    'We could not confirm your order just now. If you completed payment, your order is safe. Questions? Please use the contact page.');
+            });
+    }
+
+    // Emails Amber the paid order, once per order (the server tracks which orders were already reported).
+    function sendOrderEmail(o) {
+        const lines = o.items.map(function (i) { return '- ' + i.name + ' x' + i.quantity + ' ($' + i.amount.toFixed(2) + ')'; });
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                access_key: WEB3FORMS_KEY,
+                subject: 'New PAID Order #' + o.order + ': ' + o.items.map(function (i) { return i.name + ' x' + i.quantity; }).join(', '),
+                from_name: o.name || 'Website customer',
+                name: o.name,
+                email: o.email,
+                message: 'Order #' + o.order + ' (paid through Stripe)' +
+                    '\nItems:\n' + lines.join('\n') +
+                    '\nSubtotal: $' + o.subtotal.toFixed(2) +
+                    '\nShipping: $' + o.shipping.toFixed(2) +
+                    '\nTotal paid: $' + o.total.toFixed(2) +
+                    '\nShip to:\n' + o.name + '\n' + o.address +
+                    (o.state_mismatch ? '\nNOTE: shipping was charged for ' + o.state_mismatch + ', but the address is in a different state.' : '')
+            })
+        }).catch(function (err) { console.error('Order email failed:', err); });
+    }
 
     function showStatus(message, type) {
         const el = document.getElementById('form-status');
@@ -1879,6 +1802,7 @@
         applyProductFromUrl(false); // after the list so the active item gets highlighted
     });
     document.addEventListener('DOMContentLoaded', renderCart);
+    document.addEventListener('DOMContentLoaded', handlePaidReturn);
     document.addEventListener('click', function (e) {
         const btn = e.target.closest ? e.target.closest('button') : e.target;
         if (!btn) return;
