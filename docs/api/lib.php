@@ -101,7 +101,7 @@ function printify_request(string $method, string $path, ?array $body = null): ar
     return $data;
 }
 
-// Published products with only their enabled, in-stock variants. Cached for 5 minutes; on a Printify outage the last good copy is used.
+// Published products (visible, with a store listing) with only their enabled, in-stock variants. Cached for 5 minutes; on a Printify outage the last good copy is used.
 function printify_products(): array
 {
     if (empty(config()['printify_token'])) return [];
@@ -114,7 +114,8 @@ function printify_products(): array
             $r = printify_request('GET', '/v1/shops/' . PRINTIFY_SHOP_ID . "/products.json?limit=50&page=$page");
             $last = (int) ($r['last_page'] ?? 1);
             foreach ($r['data'] ?? [] as $p) {
-                if (empty($p['visible'])) continue;
+                // Only products published to the store: API-created drafts are 'visible' too, but have no 'external' listing yet.
+                if (empty($p['visible']) || empty($p['external'])) continue;
                 // Option values (e.g. color, size) ranked in Printify's own list order: White, Black... / XS, S, M...
                 $rank = $valTitle = [];
                 foreach ($p['options'] ?? [] as $oi => $o) {
