@@ -16,6 +16,13 @@ try {
     fail(500, 'The store is temporarily unavailable.');
 }
 
+// {quote: true}: just the shipping total, so the checkout pop-up shows exactly what Stripe will charge.
+if (!empty($in['quote'])) {
+    header('Content-Type: application/json');
+    echo json_encode(['shipping' => $params['shipping_options'][0]['shipping_rate_data']['fixed_amount']['amount'] / 100]);
+    exit;
+}
+
 $session = stripe_request('POST', '/v1/checkout/sessions', $params);
 header('Content-Type: application/json');
 echo json_encode(['url' => $session['url']]);

@@ -488,7 +488,7 @@
                 <p>Subtotal: $<span id="subtotal-display">0.00</span></p>
                 <p>Shipping: $<span id="shipping-display">0.00</span></p>
                 <p class="shipping-total"><strong>Total: $<span id="total-display">0.00</span></strong></p>
-                <p class="shipping-note">Shipping is Priority Mail to your state.</p>
+                <div class="shipping-note" id="shipping-breakdown"></div>
             </div>
 
             <button class="submit-btn" type="button" id="checkout-continue-btn">
@@ -604,6 +604,15 @@
     .option-selects select:focus-visible {
         outline: 3px solid #6b73ff;
         outline-offset: 1px;
+    }
+
+    .shipping-part {
+        margin-top: 0.5rem;
+    }
+
+    .shipping-part ul {
+        margin: 0.25rem 0 0 1.2rem;
+        padding: 0;
     }
 
     .product-list-note {
@@ -1971,21 +1980,13 @@
     }
 
     function renderCheckoutSummary() {
-        const cart = loadCart();
-        const subtotal = cart.reduce(function (sum, i) { return sum + i.price * i.quantity; }, 0);
-        document.getElementById('subtotal-display').textContent = subtotal.toFixed(2);
-        const stateEl = document.getElementById('state');
-        const summaryEl = document.getElementById('shipping-summary');
-        if (stateEl.value) {
-            const shipping = getShippingCost(stateEl.value);
-            document.getElementById('shipping-display').textContent = shipping.toFixed(2);
-            document.getElementById('total-display').textContent = (subtotal + shipping).toFixed(2);
-            summaryEl.style.display = 'block';
-        } else {
-            summaryEl.style.display = 'none';
-        }
+        updateShippingSummary();
     }
 
+    function isClothing(item) { return (item.code || '').indexOf('PF-') === 0; }
+
+    // Makeup ships Priority Mail from Amber; clothing is printed to order and ships Standard. The server quotes the exact amount.
+    let quoteSeq = 0;
     function updateShippingSummary() {
         const stateEl = document.getElementById('state');
         const summaryEl = document.getElementById('shipping-summary');
@@ -1999,11 +2000,71 @@
         }
 
         const subtotal = cart.reduce(function (sum, i) { return sum + i.price * i.quantity; }, 0);
-        const shipping = getShippingCost(state);
+        const own = cart.filter(function (i) { return !isClothing(i); });
+        const clothing = cart.filter(isClothing);
+        const shipEl = document.getElementById('shipping-display');
+        const totalEl = document.getElementById('total-display');
+        const note = document.getElementById('shipping-breakdown');
         document.getElementById('subtotal-display').textContent = subtotal.toFixed(2);
-        document.getElementById('shipping-display').textContent = shipping.toFixed(2);
-        document.getElementById('total-display').textContent = (subtotal + shipping).toFixed(2);
         summaryEl.style.display = 'block';
+
+        function itemList(items) {
+            const ul = document.createElement('ul');
+            items.forEach(function (i) {
+                const li = document.createElement('li');
+                li.textContent = titleCase(i.name) + ' × ' + i.quantity;
+                ul.appendChild(li);
+            });
+            return ul;
+        }
+        function part(title, items, cost, detail) {
+            const div = document.createElement('div');
+            div.className = 'shipping-part';
+            const h = document.createElement('p');
+            h.innerHTML = '<strong></strong>';
+            h.firstChild.textContent = title + (cost === null ? '' : ': $' + cost.toFixed(2));
+            div.appendChild(h);
+            if (items) div.appendChild(itemList(items));
+            if (detail) { const d = document.createElement('p'); d.textContent = detail; div.appendChild(d); }
+            return div;
+        }
+        function show(shipping) {
+            shipEl.textContent = shipping === null ? '…' : shipping.toFixed(2);
+            totalEl.textContent = shipping === null ? '…' : (subtotal + shipping).toFixed(2);
+            const ownCost = own.length ? getShippingCost(state) : 0;
+            const clothCost = shipping === null ? null : Math.max(0, shipping - ownCost);
+            if (!clothing.length) {
+                note.replaceChildren(part('Priority Mail', null, null, 'Shipped to your state by Priority Mail.'));
+            } else if (!own.length) {
+                note.replaceChildren(part('Standard shipping', null, null, 'Clothing is printed to order, then shipped by standard mail.'));
+            } else {
+                const intro = document.createElement('p');
+                intro.textContent = 'Your order ships in two parts:';
+                note.replaceChildren(intro,
+                    part('Priority Mail', own, ownCost),
+                    part('Standard shipping (printed to order)', clothing, clothCost));
+            }
+        }
+
+        if (!clothing.length) { show(getShippingCost(state)); return; }
+        show(null); // clothing shipping comes from Printify; ask the server
+        const seq = ++quoteSeq;
+        fetch('/api/checkout.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ quote: true, state: state, items: cart.map(function (i) { return { code: i.code, name: i.name, quantity: i.quantity }; }) })
+        })
+            .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'quote failed'); return d; }); })
+            .then(function (d) { if (seq === quoteSeq) show(d.shipping); })
+            .catch(function (err) {
+                if (seq !== quoteSeq) return;
+                console.error('Shipping quote failed:', err);
+                show(null);
+                shipEl.textContent = totalEl.textContent = '—';
+                const p = document.createElement('p');
+                p.textContent = err.message.indexOf('sold out') !== -1 ? err.message : 'Exact shipping will be shown on the secure payment page.';
+                note.appendChild(p);
+            });
     }
 
 
