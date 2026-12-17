@@ -132,6 +132,45 @@ function build_session_params(array $in, array $store, string $base, string $ord
     ];
 }
 
+// Posts a paid-order alert to Discord if 'discord_webhook' is set in the config. Never blocks the order: failures are only logged.
+function notify_discord(array $o): void
+{
+    $cfg = config();
+    $hook = (string) ($cfg['discord_webhook'] ?? '');
+    if (!preg_match('#^https://(discord|discordapp)\.com/api/webhooks/\d+/[\w-]+$#', $hook)) return;
+
+    $lines = ["🛍️ **New paid order #{$o['order']}**: \$" . number_format($o['total'], 2)];
+    foreach ($o['items'] as $i) {
+        $lines[] = "• {$i['name']} × {$i['quantity']}: \$" . number_format($i['amount'], 2);
+    }
+    $lines[] = 'Shipping: $' . number_format($o['shipping'], 2);
+    $cityState = trim((string) strtok((string) strrchr("\n" . $o['address'], "\n"), "\n"));  // last address line: "City, ST ZIP"
+    $lines[] = 'Ship to: ' . trim($o['name'] . ($cityState !== '' ? " ($cityState)" : ''));
+    if ($o['state_mismatch'] !== '') $lines[] = "⚠️ Shipping was charged for {$o['state_mismatch']}, but the address is in a different state.";
+    $lines[] = 'Full details are in the order email and the Stripe dashboard.';
+
+    $payload = json_encode([
+        'content' => mb_substr(implode("\n", $lines), 0, 1900),
+        'allowed_mentions' => ['parse' => []],  // customer text can't trigger @everyone or pings
+    ]);
+    if (isset($cfg['transport'])) {
+        [$status] = ($cfg['transport'])('POST', $hook, $payload);
+    } else {
+        $ch = curl_init($hook);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+        ]);
+        curl_exec($ch);
+        $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+    }
+    if ($status < 200 || $status >= 300) error_log("store: Discord alert for order {$o['order']} failed ($status)");
+}
+
 function stripe_request(string $method, string $path, array $params = []): array
 {
     $cfg = config();

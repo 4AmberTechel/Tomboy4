@@ -1,6 +1,7 @@
 <?php
 // GET ?session_id=cs_... -> the paid order's details, checked with Stripe.
-// "first" is true only on the first call per order, so the page sends Amber's order email once.
+// "first" is true only on the first call per order, so the page sends Amber's order email once;
+// the Discord alert (if configured) is posted here, server-side, on that same first call.
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 
@@ -27,7 +28,7 @@ $addr = $ship['address'] ?? [];
 $state = (string) ($addr['state'] ?? '');
 $quoted = (string) ($s['metadata']['quoted_state'] ?? '');
 
-echo json_encode([
+$result = [
     'paid' => true,
     'first' => $first,
     'order' => $order,
@@ -46,4 +47,6 @@ echo json_encode([
         trim(($addr['city'] ?? '') . ', ' . $state . ' ' . ($addr['postal_code'] ?? ''), ' ,'),
     ]))),
     'state_mismatch' => $quoted !== '' && $state !== '' && strtoupper($state) !== $quoted ? $quoted : '',
-]);
+];
+if ($first) notify_discord($result);
+echo json_encode($result);
