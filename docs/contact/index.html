@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="4AmberTechel">
+    <meta property="og:url" content="https://4ambertechel.com/contact/">
+    <meta property="og:title" content="Contact | Amber Techel — Bookings &amp; Inquiries - 4AmberTechel">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://4ambertechel.com/global-images/og-image.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact | Amber Techel — Bookings &amp; Inquiries - 4AmberTechel">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="https://4ambertechel.com/global-images/og-image.webp">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amber Techel",
+  "jobTitle": "Actress, Singer-Songwriter, Model",
+  "url": "https://4ambertechel.com",
+  "sameAs": ["https://www.imdb.com/name/nm7720188/"]
+}
+</script>
+    <link rel="canonical" href="https://4ambertechel.com/contact/">
+    <title>Contact | Amber Techel — Bookings & Inquiries</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff6b9d, #c44faf, #8b5fbf, #6b73ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6b73ff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0;
+            background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .modeling-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.8rem;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(107, 115, 255, 0.1);
+        }
+
+        .modeling-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .main-content {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-section {
+            background: transparent;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: none;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #6b73ff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .category-selector {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-selector select {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: 2px solid #6b73ff;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .category-selector select:hover {
+            background: #6b73ff;
+            color: white;
+        }
+
+        .category-selector select:focus {
+            box-shadow: 0 0 10px rgba(107, 115, 255, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .content-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .content-body {
+            padding: 1.5rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .image-item {
+            background: transparent;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .no-images-message {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .image-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: nowrap;
+                padding: 0;
+            }
+
+            .nav-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                margin: 2rem 0;
+            }
+
+            .image-item img {
+                height: 240px;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: block;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+    <link href="/styles.css?v=9e15e78" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <nav class="nav-menu" id="main-nav">
+        <button aria-label="Toggle menu" class="hamburger" id="hamburger-btn">&#9776;</button>
+        <div id="nav-links">
+            <a class="nav-item" href="/">Home</a>
+            <a class="nav-item" href="/bio/">Bio</a>
+            <a class="nav-item" href="/acting/">Acting</a>
+            <a class="nav-item" href="/music/">Music</a>
+            <a class="nav-item" href="/modeling/">Modeling</a>
+            <a class="nav-item" href="/reviews/">Reviews</a>
+            <a class="nav-item" href="/behind-the-scenes/">Behind the Scenes</a>
+            <a class="nav-item" href="/dance/">Dance</a>
+            <a class="nav-item" href="/arts/">Arts</a>
+            <a class="nav-item" href="/contact/">Contact</a>
+            <a class="nav-item" href="/order/">Store</a>
+        </div>
+    </nav>
+</header>
+
+<main class="main-content">
+    <div class="page-section">
+    <h1 class="page-title">Contact Me</h1>
+    <p class="page-subtitle">Let's work together to create something amazing</p>
+
+    <div class="contact-container">
+        <div class="contact-form-section">
+            <div class="contact-form">
+                <h2>Send a Message</h2>
+                <form class="message-form" id="contact-form" onsubmit="handleSubmit(event)">
+                    <div id="form-status" class="form-status"></div>
+
+                    <input type="hidden" name="access_key" value="602eb5a2-6a00-4c2b-b046-08f6311be5be">
+                    <input type="hidden" name="subject" id="hidden-subject">
+                    <input type="hidden" name="from_name" id="hidden-from-name">
+
+                    <div style="position:absolute;left:-9999px" aria-hidden="true">
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input id="name" name="name" placeholder="Your name" required type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span
+                                class="optional">(optional - leave blank to stay anonymous)</span></label>
+                        <input id="email" name="email" placeholder="your.email@example.com" type="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input id="subject" name="subject" placeholder="What's this about?" required type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your project, ideas, or just say hello..." required
+                                  rows="6"></textarea>
+                    </div>
+
+                    <button class="submit-btn" type="submit" id="submit-btn">
+                        <span class="btn-text" id="btn-text">Send Message</span>
+                        <span class="btn-icon">✨</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="contact-info-section">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>I'd love to hear from you! Whether you're interested in booking a session, have questions about my
+                    work, or just want to connect, don't hesitate to reach out.</p>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p>Available upon request</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h3>Location</h3>
+                            <p>Available for shoots worldwide</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-text">
+                            <h3>Response Time</h3>
+                            <p>Usually within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <h3>Follow My Work</h3>
+                    <div class="social-buttons">
+                        <a class="social-btn instagram" href="https://www.instagram.com/4ambertechel/" target="_blank">
+                            <span>📸</span>
+                            Instagram
+                        </a>
+                        <a class="social-btn facebook" href="https://www.facebook.com/4AmberTechel/" target="_blank">
+                            <span>📘</span>
+                            Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-top: 3rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .contact-form-section, .contact-info-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .contact-form h2, .contact-info h2 {
+        color: #6b73ff;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .optional {
+        font-weight: normal;
+        font-size: 0.85rem;
+        color: #666;
+        font-style: italic;
+    }
+
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+        outline: none;
+        border-color: #6b73ff;
+        box-shadow: 0 0 0 3px rgba(107, 115, 255, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.2rem 2rem;
+        background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+        border: none;
+        border-radius: 15px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(107, 115, 255, 0.3);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .contact-info p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .contact-details {
+        margin: 2rem 0;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: rgba(107, 115, 255, 0.05);
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+    }
+
+    .contact-item:hover {
+        transform: translateX(5px);
+    }
+
+    .contact-icon {
+        font-size: 1.8rem;
+        margin-right: 1rem;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+        border-radius: 12px;
+        color: white;
+    }
+
+    .contact-text h3 {
+        color: #6b73ff;
+        margin-bottom: 0.3rem;
+        font-size: 1.1rem;
+    }
+
+    .contact-text p {
+        color: #666;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .social-links {
+        margin-top: 2.5rem;
+        text-align: center;
+    }
+
+    .social-links h3 {
+        color: #6b73ff;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+
+    .social-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .social-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        background: rgba(107, 115, 255, 0.1);
+        border-radius: 25px;
+        color: #6b73ff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .social-btn:hover {
+        background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(107, 115, 255, 0.3);
+    }
+
+    .social-btn span {
+        font-size: 1.1rem;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-form-section, .contact-info-section {
+            padding: 2rem;
+        }
+
+        .contact-form h2, .contact-info h2 {
+            font-size: 1.5rem;
+        }
+
+        .social-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-btn {
+            width: 200px;
+            justify-content: center;
+        }
+    }
+
+    /* Status message styles */
+    .form-status {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        text-align: center;
+        font-weight: bold;
+        display: none;
+        animation: slideIn 0.5s ease;
+    }
+
+    .form-status.show {
+        display: block;
+    }
+
+    .form-status.success {
+        background: linear-gradient(45deg, #4CAF50, #45a049);
+        color: white;
+    }
+
+    .form-status.error {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+        color: white;
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none !important;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    // === CONFIGURATION ===
+    // 1. Go to https://web3forms.com and enter your email to get an access key
+    // 2. Paste the access key in the form's hidden input above (access_key value)
+    // 3. That's it — submissions will be emailed to you automatically
+    // ======================
+
+    let lastSubmitTime = 0;
+    let isSubmitting = false;
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+        if (isSubmitting) return;
+
+        const now = Date.now();
+        if (now - lastSubmitTime < 30000) {
+            showStatus('Please wait 30 seconds before sending another message.', 'error');
+            return;
+        }
+
+        const honeypot = document.getElementById('website').value;
+        if (honeypot) return;
+
+        const form = event.target;
+        const formData = new FormData(form);
+        const name = formData.get('name');
+
+        document.getElementById('hidden-subject').value =
+            'Contact Form: ' + (formData.get('subject') || 'No subject');
+        document.getElementById('hidden-from-name').value = name || 'Anonymous';
+
+        const btn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        btn.disabled = true;
+        btnText.textContent = 'Sending...';
+        isSubmitting = true;
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    access_key: form.elements.access_key.value,
+                    subject: formData.get('subject'),
+                    from_name: name,
+                    name: name,
+                    email: formData.get('email') || 'Not provided',
+                    message: formData.get('message')
+                })
+            });
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error(result.message || 'Submission failed');
+            }
+
+            lastSubmitTime = now;
+            showStatus(`Thank you ${name}! Your message has been sent. I'll get back to you soon.`, 'success');
+            form.reset();
+        } catch (error) {
+            console.error('Failed to send message:', error);
+            showStatus('Failed to send message. Please try again or reach out via social media.', 'error');
+        } finally {
+            btn.disabled = false;
+            btnText.textContent = 'Send Message';
+            isSubmitting = false;
+        }
+    }
+
+    function showStatus(message, type) {
+        const el = document.getElementById('form-status');
+        el.textContent = message;
+        el.className = 'form-status show ' + type;
+
+        if (type === 'success') {
+            setTimeout(() => {
+                el.className = 'form-status';
+            }, 8000);
+        }
+    }
+</script>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="social-media">
+            <h3 class="footer-title">Follow Amber Techel</h3>
+            <div class="social-icons">
+                <a aria-label="Facebook" class="social-icon facebook" href="https://www.facebook.com/4AmberTechel/"
+                   target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                <a aria-label="YouTube" class="social-icon youtube"
+                   href="https://www.youtube.com/channel/UC6I94NF5Oo8igrtPWvD7Qkw" target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+                <a aria-label="Instagram" class="social-icon instagram" href="https://www.instagram.com/4ambertechel/"
+                   target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a aria-label="Twitter/X" class="social-icon twitter" href="https://x.com/AmberTechel" target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Amber Techel's Arts, Talents, & Entertainment LLC. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById('hamburger-btn');
+        var links = document.getElementById('nav-links');
+        if (!btn || !links) return;
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = links.classList.toggle('nav-open');
+            btn.innerHTML = open ? '&#10005;' : '&#9776;';
+        });
+
+        document.addEventListener('click', function () {
+            links.classList.remove('nav-open');
+            btn.innerHTML = '&#9776;';
+        });
+
+        links.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+
+        // Dropdown touch support on mobile
+        var dropdownTriggers = document.querySelectorAll('.modeling-dropdown > .nav-item');
+        dropdownTriggers.forEach(function (trigger) {
+            trigger.addEventListener('touchend', function (e) {
+                var parent = trigger.closest('.modeling-dropdown');
+                if (!parent) return;
+                if (!parent.classList.contains('dropdown-open')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.modeling-dropdown').forEach(function (d) {
+                        d.classList.remove('dropdown-open');
+                    });
+                    parent.classList.add('dropdown-open');
+                }
+            });
+        });
+
+        document.addEventListener('touchend', function () {
+            document.querySelectorAll('.modeling-dropdown').forEach(function (d) {
+                d.classList.remove('dropdown-open');
+            });
+        });
+    })();
+</script>
+</body>
+</html>

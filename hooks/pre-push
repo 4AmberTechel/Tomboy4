@@ -1,0 +1,52 @@
+#!/bin/sh
+# On push of main: upload docs/ from the pushed commit to Hostinger over SSH, only files changed since the last deploy.
+# The record of what is deployed lives on the server, so any clone deploys correctly.
+# A failed upload aborts the push. Skip the deploy with: git push --no-verify
+host=amber-hostinger                                 # SSH alias in ~/.ssh/config
+site=domains/4ambertechel.com
+remote_dir=$site/public_html
+remote_manifest=$site/.deploy-manifest
+zero=0000000000000000000000000000000000000000
+
+sha=
+while read -r lref lsha rref rsha; do
+  [ "$rref" = refs/heads/main ] && [ "$lsha" != "$zero" ] && sha=$lsha
+done
+[ -n "$sha" ] || exit 0
+
+if ! grep -qs "^Host $host\$" ~/.ssh/config; then
+  echo "pre-push: no '$host' SSH alias on this machine, skipping Hostinger deploy" >&2
+  exit 0
+fi
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/tree"
+git archive "$sha" docs | tar -x -C "$work/tree" || { echo "pre-push: could not read docs/ from $sha, push aborted" >&2; exit 1; }
+ssh -o BatchMode=yes "$host" "cat '$remote_manifest' 2>/dev/null; true" > "$work/old" \
+  || { echo "pre-push: could not reach Hostinger, push aborted" >&2; exit 1; }
+
+# manifest line: "<md5>  ./path"; md5 is 32 chars, path starts at column 35
+(cd "$work/tree/docs" && find . -type f -print0 | xargs -0 md5sum) | sort > "$work/new"
+comm -13 "$work/old" "$work/new" | cut -c35- > "$work/upload"
+cut -c35- "$work/old" | sort > "$work/old_paths"
+cut -c35- "$work/new" | sort > "$work/new_paths"
+comm -23 "$work/old_paths" "$work/new_paths" > "$work/delete"
+
+n_up=$(wc -l < "$work/upload"); n_del=$(wc -l < "$work/delete")
+echo "pre-push: uploading $n_up changed file(s), removing $n_del"
+
+if [ "$n_up" -gt 0 ]; then
+  tr '\n' '\0' < "$work/upload" | tar -C "$work/tree/docs" --null -T - -cf - \
+    | ssh -o BatchMode=yes "$host" "mkdir -p '$remote_dir' && tar -xf - -C '$remote_dir'" \
+    || { echo "pre-push: upload FAILED, push aborted" >&2; exit 1; }
+fi
+if [ "$n_del" -gt 0 ]; then
+  tr '\n' '\0' < "$work/delete" \
+    | ssh -o BatchMode=yes "$host" "cd '$remote_dir' && xargs -0 rm -f --" \
+    || { echo "pre-push: remote cleanup FAILED, push aborted" >&2; exit 1; }
+fi
+
+ssh -o BatchMode=yes "$host" "cat > '$remote_manifest'" < "$work/new" \
+  || { echo "pre-push: could not save deploy record, push aborted" >&2; exit 1; }
+echo "pre-push: deployed $sha to 4ambertechel.com"

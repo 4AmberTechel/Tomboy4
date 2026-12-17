@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Original artwork and handmade jewelry by Amber Techel - paintings, drawings, figure studies, and mixed-media pieces.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="4AmberTechel">
+    <meta property="og:url" content="https://4ambertechel.com/arts/">
+    <meta property="og:title" content="Amber Techel Art &amp; Jewelry | Original Works">
+    <meta property="og:description" content="Original artwork and handmade jewelry by Amber Techel - paintings, drawings, figure studies, and mixed-media pieces.">
+    <meta property="og:image" content="https://4ambertechel.com/global-images/og-image.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Amber Techel Art &amp; Jewelry | Original Works">
+    <meta name="twitter:description" content="Original artwork and handmade jewelry by Amber Techel - paintings, drawings, figure studies, and mixed-media pieces.">
+    <meta name="twitter:image" content="https://4ambertechel.com/global-images/og-image.webp">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amber Techel",
+  "jobTitle": "Actress, Singer-Songwriter, Model",
+  "url": "https://4ambertechel.com",
+  "sameAs": ["https://www.imdb.com/name/nm7720188/"]
+}
+</script>
+    <link rel="canonical" href="https://4ambertechel.com/arts/">
+    <title>Art & Jewelry | Amber Techel — Original Works</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff6b9d, #c44faf, #8b5fbf, #6b73ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6b73ff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0;
+            background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .modeling-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.8rem;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(107, 115, 255, 0.1);
+        }
+
+        .modeling-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .main-content {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-section {
+            background: transparent;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: none;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #6b73ff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .category-selector {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-selector select {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: 2px solid #6b73ff;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .category-selector select:hover {
+            background: #6b73ff;
+            color: white;
+        }
+
+        .category-selector select:focus {
+            box-shadow: 0 0 10px rgba(107, 115, 255, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .content-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .content-body {
+            padding: 1.5rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .image-item {
+            background: transparent;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .no-images-message {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .image-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: nowrap;
+                padding: 0;
+            }
+
+            .nav-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                margin: 2rem 0;
+            }
+
+            .image-item img {
+                height: 240px;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: block;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+    <link href="/styles.css?v=9e15e78" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <nav class="nav-menu" id="main-nav">
+        <button aria-label="Toggle menu" class="hamburger" id="hamburger-btn">&#9776;</button>
+        <div id="nav-links">
+            <a class="nav-item" href="/">Home</a>
+            <a class="nav-item" href="/bio/">Bio</a>
+            <a class="nav-item" href="/acting/">Acting</a>
+            <a class="nav-item" href="/music/">Music</a>
+            <a class="nav-item" href="/modeling/">Modeling</a>
+            <a class="nav-item" href="/reviews/">Reviews</a>
+            <a class="nav-item" href="/behind-the-scenes/">Behind the Scenes</a>
+            <a class="nav-item" href="/dance/">Dance</a>
+            <a class="nav-item" href="/arts/">Arts</a>
+            <a class="nav-item" href="/contact/">Contact</a>
+            <a class="nav-item" href="/order/">Store</a>
+        </div>
+    </nav>
+</header>
+
+<main class="main-content">
+    
+<style>
+    .modal-purchase-wrapper {
+        text-align: center;
+        margin-top: 1rem;
+        display: none;
+    }
+
+    .modal-purchase-wrapper.active {
+        display: block;
+    }
+
+    .purchase-btn {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: bold;
+        font-size: 0.95rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .purchase-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(107, 115, 255, 0.3);
+    }
+</style>
+<style id="dynamicBackground">
+    .main-content {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>
+<section class="modeling-section-page">
+    <div class="modeling-header">
+        <h1 class="modeling-title">Art & Jewelry</h1>
+        <p class="modeling-tagline">Original Works | Paintings | Drawings | Handmade Jewelry</p>
+    </div>
+
+    <div class="modeling-content">
+        <div class="modeling-intro">
+            <p>A collection of original artwork and handmade creations by Amber Techel - paintings, drawings, figure studies,
+                mixed-media pieces, and jewelry. Select any piece to view it larger and browse the full gallery.</p>
+        </div>
+
+        <div class="modeling-gallery">
+        <div class="category-selector">
+            <select id="categorySelect" onchange="switchCategory()">
+            </select>
+        </div>
+
+        <p class="page-subtitle" id="categorySubtitle"></p>
+
+        <div class="image-grid" id="imageGrid"></div>
+
+        <div class="no-images-message" id="noImagesMessage" style="display:none;">
+            <p>No artwork available yet.</p>
+        </div>
+        </div>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content-wrapper">
+            <button aria-label="Close modal" class="modal-close">&times;</button>
+            <button aria-label="Previous image" class="modal-nav modal-prev">
+                <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                     viewBox="0 0 24 24" width="24">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="modal-image-container">
+                <img alt="" id="modalImage" src=""/>
+                <div class="modal-caption">
+                    <span id="modalImageTitle"></span>
+                    <span id="modalImageCounter"></span>
+                </div>
+                <div class="modal-purchase-wrapper" id="modalPurchaseBtn">
+                    <a href="/contact/" class="purchase-btn">
+                        I'd like to purchase this
+                    </a>
+                </div>
+            </div>
+
+            <button aria-label="Next image" class="modal-nav modal-next">
+                <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                     viewBox="0 0 24 24" width="24">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    const categoryData = {"Art": {"title": "Art", "subtitle": "Art collection", "images": ["./Art/images/%5E07C1097FE4D763BE96DD1ACDD1D881B2B0FDE155A2EB406626%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5E25D54E3B8A68ACCEE176A608BF11CFEA415E0F7F3B1A170E51%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5E28593D2A74C3F704C271F3A0D3DE6D9DFB3C6105773686EDE0%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5E30EDF27FE63B67354228C90FFF8BB9B6DB3F3E09E526D678DA%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5E5378FD45CC6801EA25927DE77EF31C97E07B967DEA57C4A8FA%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5E852A1D1FC28CA2D6BCF8EB4AE6B1C5FCD4AF670813E0E054E0%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5E89921D4F23F72FFF47623BD481231064F39A2D72A7D3052536%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5EBED85299D4B9CD75321911DE06AFE0CE4E8F00E59114D48691%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5ECE69375A2C3275F3F4B6379B8352AB94450F944A4FD1861923%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5ECF7DFE32351AE8C31E9473CDA348D74B05F0BFE17814806247%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5EE5B04C7DFA3D8AB89E794DB0296C21F10F136772D4D04ADC3F%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5EF12241B0EEDC852DCBCDD027479C7903759583DAE797B369EC%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5EF88D6CEACC669B57D03069AB5BF0E4AB603CE9885CA2C90571%5Epimgpsh_fullsize_distr.webp", "./Art/images/%5EFA8E9012295E0109E57352F33144C6AA8624653BF886162630%5Epimgpsh_fullsize_distr.webp", "./Art/images/019a601f-7132-4e45-b6b3-edd87a84de8a-1_all_25428.webp", "./Art/images/0888ced0-7833-4c58-9cff-a40b2d980527.webp", "./Art/images/1000000033.webp", "./Art/images/1000000035.webp", "./Art/images/1000000041.webp", "./Art/images/1000000043.webp", "./Art/images/1290f67f-9fa1-48f8-8c12-e7b4d973773f.webp", "./Art/images/14366719-7dd1-4c3b-becc-403c13f91080.webp", "./Art/images/1a522744-0621-4152-a2ec-482d0150985b.webp", "./Art/images/228d4558-148d-411d-8d54-9fd0c4c9e9d7.webp", "./Art/images/2632df16-7519-4991-b9a0-122cdd30c9ae.webp", "./Art/images/28ba498c-173d-4181-94ed-0027d4a55050.webp", "./Art/images/29163b96-f11b-482f-a6dd-b1b09b4c3911.webp", "./Art/images/380b95e9-5d22-4f5d-946d-4c5f59d3329d.webp", "./Art/images/467eec0e-4a12-4842-bbf8-8389697ffc64.webp", "./Art/images/4ada1d21-799a-41f8-97a8-b418be94d510.webp", "./Art/images/5852c5d6-d55e-406f-bd46-3058b7d4c3b9.webp", "./Art/images/5c1e0e61-447f-450b-93d9-480f497cf61a.webp", "./Art/images/6aaa8672-52d1-445d-981c-a192435f0317.webp", "./Art/images/6b5c072e-7053-4a3e-965f-49deae682667.webp", "./Art/images/6d85319c-dd04-4365-83e4-04009837f5c7.webp", "./Art/images/73e72a12-3874-4de8-9905-327ed13779e3.webp", "./Art/images/7ca591b5-1f8d-4408-ae94-a92d80eeeac8.webp", "./Art/images/82891170_173030324105090_4514766744203558912_n.webp", "./Art/images/89178861_212698203121927_3073736033062354944_n%20edit.webp", "./Art/images/89498832_2521215151471325_8307053580435587072_n.webp", "./Art/images/89697232_1214816718727405_7303097385788375040_n.webp", "./Art/images/9102db0a-df76-4b7d-8ef5-4d19fd9d0d1a.webp", "./Art/images/91632cde-ff9f-43b6-9684-c60104c0f90f.webp", "./Art/images/91c2f890-73fd-45a3-a741-eea4b7f17755.webp", "./Art/images/936831a4-61a3-40d7-87b2-d9f598f84ad4.webp", "./Art/images/a4c5d7db-cf40-4bd8-aab0-91177d2f699a.webp", "./Art/images/a5ae8e26-2485-4b33-a662-bbb81c940a6a.webp", "./Art/images/art%20223.webp", "./Art/images/art%20225.webp", "./Art/images/art%202277.webp", "./Art/images/art%20228.webp", "./Art/images/art%20230.webp", "./Art/images/art%20231.webp", "./Art/images/art%20233.webp", "./Art/images/art%20235.webp", "./Art/images/art%20238edited.webp", "./Art/images/art%20241.webp", "./Art/images/art%20245.webp", "./Art/images/art%20247.webp", "./Art/images/art%20251.webp", "./Art/images/art%20253.webp", "./Art/images/art%20256.webp", "./Art/images/art%20262.webp", "./Art/images/art%20268.webp", "./Art/images/art%20271.webp", "./Art/images/art%20276.webp", "./Art/images/art%20289.webp", "./Art/images/art%20292.webp", "./Art/images/art%20294.webp", "./Art/images/art%20297.webp", "./Art/images/art%20298.webp", "./Art/images/art%20299.webp", "./Art/images/art%20303.webp", "./Art/images/b2486c01-ed90-4963-9322-e2be90026165.webp", "./Art/images/b61e4fde-16a0-415e-92ea-9aef3fec6e13.webp", "./Art/images/ba0a86a2-b64e-4f98-884b-c9f7da93daff.webp", "./Art/images/bd3ff697-2bc1-4e72-830a-8ed481e6ebb3.webp", "./Art/images/c2a73fb3-8b8f-4807-bf02-af5b26b19d23.webp", "./Art/images/c75aeecf-8274-4d09-bfb0-1f78c87c2dc8.webp", "./Art/images/ce4e535b-7dfd-48f5-8b8d-058e3a5d5447.webp", "./Art/images/d3434e3f-efca-4b4c-bb40-fec6dd8d6ebf.webp", "./Art/images/d9ed85af-866a-42a5-acb7-19205f2e77eb.webp", "./Art/images/dc5ca4b8-befb-40bd-b8b0-4d4eca7c7086.webp", "./Art/images/drawing%20pad%20tree.webp", "./Art/images/f2829525-b61e-4bec-948a-a8c17e268bc9.webp", "./Art/images/f6dd6a33-e50c-45f5-9dab-893f9d552155.webp", "./Art/images/fcde4bf9-99f5-4d8e-b343-f97631789e10.webp"], "links": {}}, "For Sale": {"title": "For Sale", "subtitle": "For Sale collection", "images": ["./For Sale/images/20170919_142100.webp", "./For Sale/images/20170919_142251.webp", "./For Sale/images/20170919_142328.webp", "./For Sale/images/6735cf80-4990-4403-84b7-62137803bcc8.webp", "./For Sale/images/abe31ac1-aac0-49c5-ba9f-6c0c7acf4613.webp"], "links": {}}, "Jewelry": {"title": "Jewelry", "subtitle": "Jewelry collection", "images": ["./Jewelry/images/%5E63D27B01B78D79BF6A86DF3F217020AED7E95DB4E83E952D94%5Epimgpsh_fullsize_distr.webp", "./Jewelry/images/20170919_142032.webp", "./Jewelry/images/20170919_142200.webp", "./Jewelry/images/20170919_142546.webp", "./Jewelry/images/20170919_142801.webp", "./Jewelry/images/20170919_142932.webp", "./Jewelry/images/20170919_142954.webp", "./Jewelry/images/20170919_143143.webp", "./Jewelry/images/20170919_150224.webp", "./Jewelry/images/20170919_150353.webp", "./Jewelry/images/20170919_150437.webp", "./Jewelry/images/20170919_150451.webp", "./Jewelry/images/20170919_150502.webp", "./Jewelry/images/20170919_150524.webp", "./Jewelry/images/20170919_150557.webp", "./Jewelry/images/20170919_150629.webp", "./Jewelry/images/20170919_150720.webp", "./Jewelry/images/20170919_150750.webp", "./Jewelry/images/20170919_150837.webp", "./Jewelry/images/20170919_151041.webp", "./Jewelry/images/20170919_151307.webp", "./Jewelry/images/20170919_151421.webp", "./Jewelry/images/20170919_151429.webp", "./Jewelry/images/20170919_151625.webp", "./Jewelry/images/20170919_151814.webp", "./Jewelry/images/20170919_152000.webp", "./Jewelry/images/20170919_152301.webp", "./Jewelry/images/20170919_152438.webp", "./Jewelry/images/20170919_152445.webp", "./Jewelry/images/20171008_180651.webp", "./Jewelry/images/21875908_1322221511223360_117810482_o.webp", "./Jewelry/images/21886579_1322220871223424_1977398787_o.webp", "./Jewelry/images/28765852-f42a-48c0-851e-aaf7e536b9ec.webp", "./Jewelry/images/4a9a4060-fbfb-44ce-ac1b-66d10fb56ede.webp", "./Jewelry/images/8f4efb5b-565b-44f4-8917-0176270fba05.webp", "./Jewelry/images/9c543b86-d183-4b57-b4ad-8a38eec81094.webp"], "links": {}}};
+
+    function populateDropdown() {
+        const select = document.getElementById('categorySelect');
+        select.innerHTML = '';
+
+        const categories = Object.keys(categoryData);
+        categories.forEach(key => {
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = categoryData[key].title;
+            select.appendChild(option);
+        });
+
+        if (categories.length > 0) {
+            switchCategory();
+        }
+    }
+
+    function switchCategory() {
+        if (document.getElementById('imageModal').classList.contains('active')) {
+            closeModal();
+        }
+
+        const select = document.getElementById('categorySelect');
+        const category = select.value;
+        const data = categoryData[category];
+
+        if (!data) return;
+
+        document.getElementById('categorySubtitle').textContent = data.subtitle;
+
+        const mainContent = document.querySelector('.main-content');
+        if (data.background) {
+            mainContent.style.backgroundImage = `url('${data.background}')`;
+        } else {
+            mainContent.style.backgroundImage = 'none';
+        }
+
+        const imageGrid = document.getElementById('imageGrid');
+        const noImagesMessage = document.getElementById('noImagesMessage');
+        imageGrid.innerHTML = '';
+
+        if (data.images.length === 0) {
+            noImagesMessage.style.display = 'block';
+            return;
+        }
+
+        noImagesMessage.style.display = 'none';
+
+        data.images.forEach((imagePath, index) => {
+            const imageItem = document.createElement('div');
+            imageItem.className = 'image-item';
+
+            const img = document.createElement('img');
+            img.src = imagePath;
+            img.alt = `${data.title} ${index + 1}`;
+            img.loading = 'lazy';
+
+            imageItem.appendChild(img);
+            imageItem.addEventListener('click', function () {
+                openModal(imagePath, `${data.title} ${index + 1}`, index);
+            });
+            imageGrid.appendChild(imageItem);
+        });
+    }
+
+    let currentImages = [];
+    let currentImageIndex = 0;
+    let currentCategoryTitle = '';
+
+    function openModal(imagePath, title, imageIndex) {
+        const select = document.getElementById('categorySelect');
+        const category = select.value;
+        const data = categoryData[category];
+
+        currentImages = data.images;
+        currentCategoryTitle = data.title;
+        currentImageIndex = imageIndex;
+
+        document.getElementById('modalImage').src = imagePath;
+        document.getElementById('modalImage').alt = title;
+        document.getElementById('modalImageTitle').textContent = title;
+        document.getElementById('modalImageCounter').textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+
+        const purchaseBtn = document.getElementById('modalPurchaseBtn');
+        if (category === 'For Sale') {
+            purchaseBtn.classList.add('active');
+        } else {
+            purchaseBtn.classList.remove('active');
+        }
+
+        updateNavButtons();
+
+        document.getElementById('imageModal').classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+        document.getElementById('imageModal').classList.remove('active');
+        document.body.classList.remove('modal-open');
+    }
+
+    function navigateModal(direction) {
+        const newIndex = currentImageIndex + direction;
+        if (newIndex < 0 || newIndex >= currentImages.length) return;
+
+        currentImageIndex = newIndex;
+        const imagePath = currentImages[currentImageIndex];
+
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalImageTitle');
+        const modalCounter = document.getElementById('modalImageCounter');
+
+        modalImage.style.opacity = '0';
+        modalImage.style.transform = 'scale(0.95)';
+
+        setTimeout(() => {
+            modalImage.src = imagePath;
+            modalImage.alt = `${currentCategoryTitle} ${currentImageIndex + 1}`;
+            modalTitle.textContent = `${currentCategoryTitle} ${currentImageIndex + 1}`;
+            modalCounter.textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
+            updateNavButtons();
+            modalImage.style.opacity = '1';
+            modalImage.style.transform = 'scale(1)';
+        }, 150);
+    }
+
+    function updateNavButtons() {
+        document.querySelector('.modal-prev').disabled = currentImageIndex === 0;
+        document.querySelector('.modal-next').disabled = currentImageIndex === currentImages.length - 1;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        populateDropdown();
+
+        document.querySelector('.modal-close').addEventListener('click', closeModal);
+        document.querySelector('.modal-overlay').addEventListener('click', closeModal);
+        document.querySelector('.modal-prev').addEventListener('click', () => navigateModal(-1));
+        document.querySelector('.modal-next').addEventListener('click', () => navigateModal(1));
+
+        document.addEventListener('keydown', function (e) {
+            if (!document.getElementById('imageModal').classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            else if (e.key === 'ArrowLeft') navigateModal(-1);
+            else if (e.key === 'ArrowRight') navigateModal(1);
+        });
+    });
+</script>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="social-media">
+            <h3 class="footer-title">Follow Amber Techel</h3>
+            <div class="social-icons">
+                <a aria-label="Facebook" class="social-icon facebook" href="https://www.facebook.com/4AmberTechel/"
+                   target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                <a aria-label="YouTube" class="social-icon youtube"
+                   href="https://www.youtube.com/channel/UC6I94NF5Oo8igrtPWvD7Qkw" target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+                <a aria-label="Instagram" class="social-icon instagram" href="https://www.instagram.com/4ambertechel/"
+                   target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a aria-label="Twitter/X" class="social-icon twitter" href="https://x.com/AmberTechel" target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Amber Techel's Arts, Talents, & Entertainment LLC. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById('hamburger-btn');
+        var links = document.getElementById('nav-links');
+        if (!btn || !links) return;
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = links.classList.toggle('nav-open');
+            btn.innerHTML = open ? '&#10005;' : '&#9776;';
+        });
+
+        document.addEventListener('click', function () {
+            links.classList.remove('nav-open');
+            btn.innerHTML = '&#9776;';
+        });
+
+        links.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+
+        // Dropdown touch support on mobile
+        var dropdownTriggers = document.querySelectorAll('.modeling-dropdown > .nav-item');
+        dropdownTriggers.forEach(function (trigger) {
+            trigger.addEventListener('touchend', function (e) {
+                var parent = trigger.closest('.modeling-dropdown');
+                if (!parent) return;
+                if (!parent.classList.contains('dropdown-open')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.modeling-dropdown').forEach(function (d) {
+                        d.classList.remove('dropdown-open');
+                    });
+                    parent.classList.add('dropdown-open');
+                }
+            });
+        });
+
+        document.addEventListener('touchend', function () {
+            document.querySelectorAll('.modeling-dropdown').forEach(function (d) {
+                d.classList.remove('dropdown-open');
+            });
+        });
+    })();
+</script>
+</body>
+</html>

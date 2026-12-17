@@ -1,0 +1,5 @@
+#!/bin/sh
+# Optimize images staged under docs/ before committing (see hooks/optimize_images.py).
+# shortcut: HTML/CSS files whose image links get updated are staged whole, including any unrelated unstaged edits.
+py=$(command -v python || command -v python3) || { echo "pre-commit: Python not found; skip with git commit --no-verify" >&2; exit 1; }
+exec "$py" "$(dirname "$0")/optimize_images.py"

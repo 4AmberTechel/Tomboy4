@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="4AmberTechel">
+    <meta property="og:url" content="https://4ambertechel.com/404/">
+    <meta property="og:title" content="Page Not Found | Amber Techel - 4AmberTechel">
+    <meta property="og:description" content="">
+    <meta property="og:image" content="https://4ambertechel.com/global-images/og-image.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Page Not Found | Amber Techel - 4AmberTechel">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content="https://4ambertechel.com/global-images/og-image.webp">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Amber Techel",
+  "jobTitle": "Actress, Singer-Songwriter, Model",
+  "url": "https://4ambertechel.com",
+  "sameAs": ["https://www.imdb.com/name/nm7720188/"]
+}
+</script>
+    <link rel="canonical" href="https://4ambertechel.com/404/">
+    <title>Page Not Found | Amber Techel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff6b9d, #c44faf, #8b5fbf, #6b73ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6b73ff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0;
+            background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .modeling-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.8rem;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(107, 115, 255, 0.1);
+        }
+
+        .modeling-dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .main-content {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-section {
+            background: transparent;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: none;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #6b73ff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .category-selector {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-selector select {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border: 2px solid #6b73ff;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .category-selector select:hover {
+            background: #6b73ff;
+            color: white;
+        }
+
+        .category-selector select:focus {
+            box-shadow: 0 0 10px rgba(107, 115, 255, 0.5);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .content-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .content-body {
+            padding: 1.5rem;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .image-item {
+            background: transparent;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .image-caption {
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .no-images-message {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .image-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-wrap: nowrap;
+                padding: 0;
+            }
+
+            .nav-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+                margin: 2rem 0;
+            }
+
+            .image-item img {
+                height: 240px;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: block;
+                box-shadow: none;
+                background: rgba(255, 255, 255, 0.1);
+                margin: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
+    <link href="/styles.css?v=9e15e78" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <nav class="nav-menu" id="main-nav">
+        <button aria-label="Toggle menu" class="hamburger" id="hamburger-btn">&#9776;</button>
+        <div id="nav-links">
+            <a class="nav-item" href="/">Home</a>
+            <a class="nav-item" href="/bio/">Bio</a>
+            <a class="nav-item" href="/acting/">Acting</a>
+            <a class="nav-item" href="/music/">Music</a>
+            <a class="nav-item" href="/modeling/">Modeling</a>
+            <a class="nav-item" href="/reviews/">Reviews</a>
+            <a class="nav-item" href="/behind-the-scenes/">Behind the Scenes</a>
+            <a class="nav-item" href="/dance/">Dance</a>
+            <a class="nav-item" href="/arts/">Arts</a>
+            <a class="nav-item" href="/contact/">Contact</a>
+            <a class="nav-item" href="/order/">Store</a>
+        </div>
+    </nav>
+</header>
+
+<main class="main-content">
+    <div class="page-section">
+    <h1 class="page-title" id="nf-title">Page Not Found</h1>
+    <p class="page-subtitle" id="nf-subtitle">Sorry, the page you're looking for doesn't exist.</p>
+
+    <div class="nf-box" id="nf-order-box" style="display:none">
+        <p id="nf-product-message"></p>
+        <h3>Available products:</h3>
+        <div class="product-links"><a href="/order/ZMBTRIAGE/" class="product-link">baked mineral triage</a> <a href="/order/ZOSKEC/" class="product-link">eucalyptus cleanser</a> <a href="/order/ZOSKEVERY/" class="product-link">everyday eye lift gel</a> <a href="/order/ZMLDRAMA/" class="product-link">lash drama mascara</a> <a href="/order/ZOSKLIFT/" class="product-link">lift it face and neck cream</a> <a href="/order/ZLSPURE/" class="product-link">lipstay pure pout</a> <a href="/order/ZPSBOSS/" class="product-link">liquid metal lipstick boss babe</a> <a href="/order/ZLSPOSH/" class="product-link">liquid metal lipstick posh</a> <a href="/order/ZLSRELENT/" class="product-link">liquid metal lipstick relentless</a> <a href="/order/ZLMGREEN/" class="product-link">mood lipstick Green</a> <a href="/order/ZNRBB/" class="product-link">nautural radiance bronzer</a> <a href="/order/ZPSPEP/" class="product-link">pep it up moisturizer</a> <a href="/order/ZPLB/" class="product-link">Plumping Lip Balm</a> <a href="/order/ZMVBBALLERINA/" class="product-link">vanilla bean gloss ballerina</a> <a href="/order/ZMVBCOSMO/" class="product-link">vanilla bean gloss cosmopolitan</a> <a href="/order/ZMVBMAUVE/" class="product-link">vanilla bean gloss mauve mystique</a></div>
+    </div>
+
+    <div class="nf-box" id="nf-generic-box">
+        <p>Try one of the pages below:</p>
+        <div class="product-links">
+            <a href="/" class="product-link">Home</a>
+            <a href="/bio/" class="product-link">Bio</a>
+            <a href="/acting/" class="product-link">Acting</a>
+            <a href="/music/" class="product-link">Music</a>
+            <a href="/modeling/" class="product-link">Modeling</a>
+            <a href="/reviews/" class="product-link">Reviews</a>
+            <a href="/contact/" class="product-link">Contact</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .nf-box {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        margin: 2rem auto;
+        text-align: center;
+    }
+
+    .nf-box h3 {
+        color: #6b73ff;
+        margin-bottom: 1rem;
+    }
+
+    .nf-box p {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+    }
+
+    .product-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        justify-content: center;
+    }
+
+    .product-link {
+        display: inline-block;
+        padding: 0.7rem 1.5rem;
+        background: linear-gradient(45deg, #ff6b9d, #6b73ff);
+        border-radius: 25px;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .product-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(107, 115, 255, 0.3);
+    }
+</style>
+
+<script>
+    const PRODUCTS = [{"code":"ZMBTRIAGE","name":"baked mineral triage","price":40.0,"description":"A special blend of colors that evens out skin tone, neutralizes redness, and brightens the appearance of sallow skin. Starts as a cream and is baked for 24 hours on a terracotta pan for the lightest, most natural looking color corrector.","image":"images/Baked+Mineral+Triage.webp","group":null,"category":"Face"},{"code":"ZOSKEC","name":"eucalyptus cleanser","price":27.0,"description":"A soothing facial cleanser formulated with Organic Dandelion and Organic Aloe to moisturize and soothe skin. Added Organic Reishi reduces inflammation and boosts cellular regeneration, making this a complete all-in-one cleanser.","image":"images/eucalyptus+cleanser.webp","group":null,"category":"Skincare"},{"code":"ZOSKEVERY","name":"everyday eye lift gel","price":30.0,"description":"Moisturizes, protects, and restores your undereye with this daily eye gel. Infused with anti-oxidants Vitamin C & E, Botanical Hyaluronic Acid, and Organic Gotu Kola to promote new skin cells and distribute nutrients.","image":"images/everyday+eye+lift.webp","group":null,"category":"Skincare"},{"code":"ZMLDRAMA","name":"lash drama mascara","price":22.0,"description":"A highly pigmented & lengthening formula infused with chicory root to give you the fullest and most dramatic lashes.","image":"images/Lash+Drama+WEb.webp","group":null,"category":"Eyes"},{"code":"ZOSKLIFT","name":"lift it face and neck cream","price":40.0,"description":"Restores your skin's elasticity, promotes collagen production, and preserves enzymes for a newer, younger look. This cream tightens and replenishes dehydrated skin.","image":"images/Lift+It+cream.webp","group":null,"category":"Skincare"},{"code":"ZLSPURE","name":"lipstay pure pout","price":16.0,"description":"A highly pigmented liquid matte lipstick that lasts for hours. Pure Pout is a medium cool-pink shade.","image":"images/pure_pout.webp","group":"Lipstick","category":"Lips"},{"code":"ZPSBOSS","name":"liquid metal lipstick boss babe","price":16.0,"description":"A highly pigmented liquid matte lipstick, with a subtle metallic finish, that lasts for hours. Boss Babe is a metallic rose-pink shade.","image":"images/LM_tube_bossbabe_RS.webp","group":"Lipstick","category":"Lips"},{"code":"ZLSPOSH","name":"liquid metal lipstick posh","price":16.0,"description":"A highly pigmented liquid matte lipstick, with a subtle metallic finish, that lasts for hours. Posh is a metallic mauve-pink shade.","image":"images/LM_tube_posh_RS.webp","group":"Lipstick","category":"Lips"},{"code":"ZLSRELENT","name":"liquid metal lipstick relentless","price":16.0,"description":"A highly pigmented liquid matte lipstick, with a subtle metallic finish, that lasts for hours. Relentless Red is a metallic vibrant red shade.","image":"images/LM_tube_relentless_RS.webp","group":"Lipstick","category":"Lips"},{"code":"ZLMGREEN","name":"mood lipstick Green","price":16.0,"description":"A mood changing lipstick that goes on sheer and color shifts to reflect your mood.","image":"images/Mood+Lipstick-+Green.webp","group":"Lipstick","category":"Lips"},{"code":"ZNRBB","name":"nautural radiance bronzer","price":28.0,"description":"Developed to self-adjust to skin tones to create a smooth, flawless natural bronze glow. Enriched with antioxidants, with no caking or settling in fine lines or wrinkles. Breathable, buildable, and blendable.","image":"images/NATURALRADIANCEBRONZER.webp","group":null,"category":"Face"},{"code":"ZPSPEP","name":"pep it up moisturizer","price":25.0,"description":"Stimulates skin cells and restores elasticity with this peptide moisturizer. Peptides support skin's elasticity and firmness while reducing the appearance of wrinkles, and Shea Butter & Vitamin B5 soothe and moisturize skin.","image":"images/pep+it+up+moisturizer.webp","group":null,"category":"Skincare"},{"code":"ZPLB","name":"Plumping Lip Balm","price":16.0,"description":"This hydrating lipstick balm gives an instant lip plumping effect, infused with antioxidant Vitamin E to help moisturize and smooth lips while making them appear fuller and more plump.","image":"images/GC_VitE_stick.webp","group":null,"category":"Lips"},{"code":"ZMVBBALLERINA","name":"vanilla bean gloss ballerina","price":14.0,"description":"A sheer lipgloss with a hint of vanilla, infused with natural botanicals and pigments that leave lips glossy & moisturized. Enriched with Shea Butter, Jojoba Seed Oil, and Aloe Leaf Extract.","image":"images/MVBG_ballerina_tube.webp","group":"Vanilla Bean Gloss","category":"Lips"},{"code":"ZMVBCOSMO","name":"vanilla bean gloss cosmopolitan","price":14.0,"description":"A sheer lipgloss with a hint of vanilla, infused with natural botanicals and pigments that leave lips glossy & moisturized. Enriched with Shea Butter, Jojoba Seed Oil, and Aloe Leaf Extract.","image":"images/MVBG_cosmopolitan_tube.webp","group":"Vanilla Bean Gloss","category":"Lips"},{"code":"ZMVBMAUVE","name":"vanilla bean gloss mauve mystique","price":14.0,"description":"A sheer lipgloss with a hint of vanilla, infused with natural botanicals and pigments that leave lips glossy & moisturized. Enriched with Shea Butter, Jojoba Seed Oil, and Aloe Leaf Extract.","image":"images/MVBG_mauvemystique_tube.webp","group":"Vanilla Bean Gloss","category":"Lips"}];
+    const segments = window.location.pathname.split('/').filter(Boolean);
+    if (segments.length >= 2 && segments[0] === 'order') {
+        const code = (segments[segments.length - 1] || '').toUpperCase();
+        const product = PRODUCTS.find(p => p.code.toUpperCase() === code);
+        if (!product) {
+            document.getElementById('nf-title').textContent = 'Product Not Found';
+            document.getElementById('nf-subtitle').textContent = 'That product link is invalid.';
+            document.getElementById('nf-order-box').style.display = 'block';
+            document.getElementById('nf-product-message').textContent =
+                "We couldn't find a product matching code '" + code + "'. Check the URL and try again, or pick one of the available products below:";
+            document.getElementById('nf-generic-box').style.display = 'none';
+        }
+    }
+</script>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="social-media">
+            <h3 class="footer-title">Follow Amber Techel</h3>
+            <div class="social-icons">
+                <a aria-label="Facebook" class="social-icon facebook" href="https://www.facebook.com/4AmberTechel/"
+                   target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                <a aria-label="YouTube" class="social-icon youtube"
+                   href="https://www.youtube.com/channel/UC6I94NF5Oo8igrtPWvD7Qkw" target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+                <a aria-label="Instagram" class="social-icon instagram" href="https://www.instagram.com/4ambertechel/"
+                   target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a aria-label="Twitter/X" class="social-icon twitter" href="https://x.com/AmberTechel" target="_blank">
+                    <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Amber Techel's Arts, Talents, & Entertainment LLC. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById('hamburger-btn');
+        var links = document.getElementById('nav-links');
+        if (!btn || !links) return;
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = links.classList.toggle('nav-open');
+            btn.innerHTML = open ? '&#10005;' : '&#9776;';
+        });
+
+        document.addEventListener('click', function () {
+            links.classList.remove('nav-open');
+            btn.innerHTML = '&#9776;';
+        });
+
+        links.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+
+        // Dropdown touch support on mobile
+        var dropdownTriggers = document.querySelectorAll('.modeling-dropdown > .nav-item');
+        dropdownTriggers.forEach(function (trigger) {
+            trigger.addEventListener('touchend', function (e) {
+                var parent = trigger.closest('.modeling-dropdown');
+                if (!parent) return;
+                if (!parent.classList.contains('dropdown-open')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.modeling-dropdown').forEach(function (d) {
+                        d.classList.remove('dropdown-open');
+                    });
+                    parent.classList.add('dropdown-open');
+                }
+            });
+        });
+
+        document.addEventListener('touchend', function () {
+            document.querySelectorAll('.modeling-dropdown').forEach(function (d) {
+                d.classList.remove('dropdown-open');
+            });
+        });
+    })();
+</script>
+</body>
+</html>
