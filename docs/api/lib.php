@@ -144,8 +144,8 @@ function notify_discord(array $o): void
         $lines[] = "• {$i['name']} × {$i['quantity']}: \$" . number_format($i['amount'], 2);
     }
     $lines[] = 'Shipping: $' . number_format($o['shipping'], 2);
-    $cityState = trim((string) strtok((string) strrchr("\n" . $o['address'], "\n"), "\n"));  // last address line: "City, ST ZIP"
-    $lines[] = 'Ship to: ' . trim($o['name'] . ($cityState !== '' ? " ($cityState)" : ''));
+    $lines[] = 'Ship to:';
+    foreach (array_filter(array_merge([$o['name']], explode("\n", $o['address']))) as $l) $lines[] = '> ' . $l;
     if ($o['state_mismatch'] !== '') $lines[] = "⚠️ Shipping was charged for {$o['state_mismatch']}, but the address is in a different state.";
     $lines[] = 'Full details are in the order email and the Stripe dashboard.';
 
